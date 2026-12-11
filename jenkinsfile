@@ -49,7 +49,8 @@ def deployRequest(String action, String service) {
         set -euo pipefail
         [[ "$DEPLOY_COMMIT" =~ ^[0-9a-f]{40}$ ]]
         ssh -F /dev/null -i "$DEPLOY_KEY" -o BatchMode=yes -o IdentitiesOnly=yes \\
-          -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/var/jenkins_home/jenkins-deploy-known_hosts \\
+          -o StrictHostKeyChecking=yes -o HostKeyAlias='[172.19.0.1]:22' \\
+          -o UserKnownHostsFile=/var/jenkins_home/jenkins-deploy-known_hosts \\
           -o ConnectTimeout=10 -p 22 "$DEPLOY_USER@172.19.0.1" \\
           "$DEPLOY_ACTION $DEPLOY_SERVICE $DEPLOY_COMMIT"
       '''
